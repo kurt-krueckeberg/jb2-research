@@ -26,14 +26,7 @@ record after the 1734–1742 Spezialvermessung. It should be compared line by
 line with L Nr. 27/54 and the 1743–1744 Hofbesitzer interrogation/protocol
 material. ([Arcinsys][2])
 
-**3. NLA BU, L 2, L Nr. 27/28** **Erfassung der Haus- und Hofbesitzer im
-Amt Bückeburg im Rahmen einer Generallandesvisitation**, 1737.  This is the
-broader 1737 Amt Bückeburg house-and-farm-holder register. It may not be as
-detailed for Berenbusch as the village-specific files, but it is directly
-relevant because it identifies **Haus- und Hofbesitzer** in the Amt
-Bückeburg. ([Arcinsys][3])
-
-**4. NLA BU, L 31, Nr. 12** **Berenbusch: Verzeichnis der Pflichtigen,
+**3. NLA BU, L 31, Nr. 12** **Berenbusch: Verzeichnis der Pflichtigen,
 ihrer Gefälle und Ablösungsbeträge, auch Einzelverträge**, 1860–1873.  This
 is a major target. It should list the persons liable for dues, the
 payments/obligations being redeemed, redemption amounts, and individual
