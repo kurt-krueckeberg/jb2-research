@@ -1,4 +1,4 @@
-# Consolidate Prospective Archival Akte List
+# Consolidate Prospective Archival Akte Lists
 
 Consolidate what is in these files:
 
