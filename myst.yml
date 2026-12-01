@@ -33,6 +33,11 @@ project:
         - file: research/are-there-einlieger-lists.md
         - file: research/census-like-records-1728-1750.md
         - file: research/other-research-leads.md
+    - title: New Research Plan
+      children:
+        - file: new-research-plan/outstanding-bueckeburg-records-to-research.md
+        - file: new-research-plan/consolidate-prospective-lists.md
+        - file: new-research-plan/further-german-archive-research.md     
     - title: German Names
       children:
         - file: names/Namenkunde.md
