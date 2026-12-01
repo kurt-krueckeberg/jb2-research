@@ -36,6 +36,7 @@ project:
     - title: New Research Plan
       children:
         - file: new-research-plan/outstanding-bueckeburg-records-to-research.md
+          title: Outstanding Bückebuerg Records
         - file: new-research-plan/consolidate-prospective-lists.md
         - file: new-research-plan/further-german-archive-research.md     
     - title: German Names
