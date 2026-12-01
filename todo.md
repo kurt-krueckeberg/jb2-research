@@ -1,8 +1,5 @@
 # TODO
 
-- Merge in the pages/ideas at `~/gen/m/research` like the genealogies in
-  the NLA BU archive that is also bookmarked. DONE already?
-- Move the research sectsion/pages at `~/anc` here like the land records
-  information and findings.
-- Are there Civil Records prior to 1871.
+Finish the unordered list at [New Research Plan](new-research-plan/consolidate-prospective-lists.md) 
+that will list the markdown pages in `research` that have prospective archive files to investigate.
 
