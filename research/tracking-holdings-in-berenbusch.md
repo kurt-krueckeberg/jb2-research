@@ -34,33 +34,6 @@ contracts. For a holding history, this is likely more useful than ordinary
 church records because it ties people to fiscal burdens and holdings.
 ([Arcinsys][4])
 
-## Later but still useful records
-
-**5. NLA BU, L 102a, Nr. 529** **Berenbusch-Nordholz: Abtrennungen und
-Zulegungen von Grundstücken**, 1880–1918.  This concerns separations and
-additions of parcels. It is later than your main period, but it may
-preserve continuity of parcel ownership, house numbers, or references back
-to older land-register data. ([Arcinsys][5])
-
-**6. NLA BU, L 102a, Nr. 531** **Berenbusch-Nordholz:
-Grundbuchanlageverfahren**, 1908–1935.  This is very important for the
-later land-register setup. It will not solve the 1740s by itself, but it
-may contain the transition into the modern Grundbuch and may cite older
-ownership or parcel data. ([Arcinsys][5])
-
-**7. NLA BU, L 102a, Nr. 535** **Berenbusch-Nordholz: Geschlossene
-Bauernhöfe und das Anerbenrecht; enthält Höferegister**, 1910.  This is
-late, but a **Höferegister** can be useful because it may list recognized
-closed farms and their status, sometimes with house numbers or owners.
-([Arcinsys][5])
-
-**8. NLA BU, L 102a, Nr. 536** **Heinrich Weiland, Großköter in Berenbusch
-Nr. 1**, 1908–1933.  This is an example of the kind of individual holding
-file in L 102a. Arcinsys shows Berenbusch No. 1; there may be additional
-Berenbusch-numbered files beyond page 1 of the Berenbusch-Nordholz list.
-You would want to inspect the full L 102a Berenbusch-Nordholz
-classification, not just the first page. ([Arcinsys][5])
-
 ## What I would ask the archive for
 
 Ask specifically for a search under **Berenbusch Nr. 10** and **Berenbusch
