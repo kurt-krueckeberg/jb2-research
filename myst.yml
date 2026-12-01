@@ -6,6 +6,8 @@ project:
   github: kurt-krueckeberg/jb2-research
   references:
     nla: https://nla.krueckeberg.org/
+    ancestry: https://anc.krueckeberg.org/
+    immanuel: https://imm.krueckeberg.org/
   plugins:
     - flat-table.mjs
     - link-images.mjs
