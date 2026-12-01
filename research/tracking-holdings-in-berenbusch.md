@@ -61,37 +61,6 @@ Berenbusch-numbered files beyond page 1 of the Berenbusch-Nordholz list.
 You would want to inspect the full L 102a Berenbusch-Nordholz
 classification, not just the first page. ([Arcinsys][5])
 
-## Useful but secondary
-
-**9. NLA BU, L 101a, Kc Nr. 2** **Zwei abgängig gewordene Kämpe im gemeinen
-Wege zu Nordholz und Berenbusch, desgleichen vom Wöbkinger Hof Nr. 7 zur
-Bauernschaft Röcke**, 1789.  This is not a general holding-history record,
-but it involves land/common-way issues in Nordholz and Berenbusch and names
-a numbered Hof. It could help with location and neighboring-property
-context. ([Arcinsys][6])
-
-**10. NLA BU, L 101a, Kc Nr. 11** **Brücken- und Wegebesserungen in Evesen,
-Nordholz und Berenbusch**, 1804–1827.  Again, not a direct ownership file,
-but road/bridge matters can name obligated villagers, adjacent holdings, or
-land affected by public works. ([Arcinsys][7])
-
-**11. NLA BU, L 102a, Nr. 520** **Berenbusch-Nordholz:
-Gemeindeangelegenheiten; includes petitions concerning Wegerechte,
-Wasserrechte, Armenrecht**, 1911–1936.  Late, but **Wegerechte** and
-**Wasserrechte** can preserve property relationships, easements, and
-disputes. ([Arcinsys][5])
-
-**12. NLA BU, L 32, I Nr. 10** **Evesen - Berenbusch - Nordholz;
-Erbhofakten**, 1931–1948.  This is Nazi-era Erbhof material, not
-18th-century evidence. But Erbhof files can include farm status, owners,
-family succession, and sometimes older supporting extracts. Use it only as
-a backward clue, not as primary evidence for the 1700s. ([Arcinsys][8])
-
-**13. NLA BU, L 32, II Nr. 6.1 and Nr. 6.2** **Enzen - Hobbensen - Evesen -
-Berenbusch - Nordholz - Frille; Gemeindeakten / Höfe**, 1933–1949.  Same
-caution: late material, but it may contain farm files or administrative
-data for named Höfe in the combined area. ([Arcinsys][9])
-
 ## What I would ask the archive for
 
 Ask specifically for a search under **Berenbusch Nr. 10** and **Berenbusch
