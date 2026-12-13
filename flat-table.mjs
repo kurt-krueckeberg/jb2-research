@@ -164,8 +164,14 @@ const flatTableDirective = {
         }),
       })),
     };
-    if (opts.width) table.style = { width: opts.width };
+    // The theme gives every table a 2em top margin, inside a scroll wrapper where it
+    // can't collapse with the preceding paragraph's margin; drop it.
+    table.style = { marginTop: '0' };
+    if (opts.width) table.style.width = opts.width;
 
+    // With no title, label or class, return the bare table: a figure container
+    // adds its own top/bottom margin, which shows up as extra blank space.
+    const bare = !data.arg && !opts.label && !opts.class;
     const children = [];
     if (data.arg) children.push({ type: 'caption', children: [{ type: 'paragraph', children: data.arg }] });
     children.push(table);
@@ -175,13 +181,14 @@ const flatTableDirective = {
       container.identifier = opts.label.trim().toLowerCase().replace(/\s+/g, '-');
     }
     if (opts.class) container.class = opts.class;
-    if (!colWidths) return [container];
+    const out = bare ? table : container;
+    if (!colWidths) return [out];
     // MyST's Typst export writes tables as tablex(columns: n, ..columnStyle, ...),
     // so set columnStyle to the column widths for this table and reset it after.
     const typstCols = colWidths.map((w) => `${Math.round(w * 100) / 100}%`).join(', ');
     return [
       { type: 'raw', typst: `#let columnStyle = (columns: (${typstCols},))\n` },
-      container,
+      out,
       { type: 'raw', typst: '#let columnStyle = (:)\n' },
     ];
   },
