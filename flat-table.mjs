@@ -167,6 +167,10 @@ const flatTableDirective = {
     // The theme gives every table a 2em top margin, inside a scroll wrapper where it
     // can't collapse with the preceding paragraph's margin; drop it.
     table.style = { marginTop: '0' };
+    // The theme gives every list a top margin, so a list in a cell starts lower than
+    // the text in the cells beside it. The theme ignores style on lists, so mark the
+    // table and let the "table.flat-table" rule in _static/overrides.css drop it.
+    table.class = 'flat-table';
     if (opts.width) table.style.width = opts.width;
 
     // With no title, label or class, return the bare table: a figure container
