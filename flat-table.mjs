@@ -8,6 +8,10 @@
 //
 // Options (as in linuxdoc): name, class, header-rows, stub-columns, width,
 // widths, fill-cells, align.  An optional argument is the table title.
+//
+// Numbering options (as in MyST's list-table):
+//   :enumerated: false  leave the table out of the numbering (alias: numbered)
+//   :enumerator: A1     use this number instead of the automatic one (alias: number)
 
 const SPAN_ROLES = ['rspan', 'cspan'];
 
@@ -104,12 +108,36 @@ function parseWidths(value, maxCols, vfile, node) {
   return widths.map((w) => (100 * w) / total);
 }
 
+// MyST's Typst export ignores enumerated and enumerator: Typst counts every table
+// itself. Wrap the table in a Typst block that applies the option to it alone.
+function typstNumbering(opts) {
+  if (opts.enumerated === false) {
+    return { before: '#[\n#show figure: set figure(numbering: none)\n', after: ']\n' };
+  }
+  if (!opts.enumerator) return null;
+  return {
+    // For a number ending in ".1" MyST also restarts the table counter. The local
+    // "counter" makes that restart a dummy, so the tables that follow keep counting.
+    before:
+      `#[\n#show figure: set figure(numbering: (..n) => ${JSON.stringify(opts.enumerator)})\n` +
+      '#let counter(..key) = std.counter("flat-table-unused")\n',
+    // A table with its own number doesn't use up an automatic one. Take it off both
+    // counters: the one for tables, and the one for all figures, which the
+    // plain_typst_book template takes its numbers from.
+    after:
+      ']\n#counter(figure.where(kind: "table")).update(n => n - 1)\n' +
+      '#counter(figure).update(n => n - 1)\n',
+  };
+}
+
 const flatTableDirective = {
   name: 'flat-table',
   doc: 'A list-table with row and column spans (port of linuxdoc flat-table).',
   arg: { type: 'myst', doc: 'An optional table title' },
   options: {
     label: { type: String, alias: ['name'] },
+    enumerated: { type: Boolean, alias: ['numbered'], doc: 'Turn the table number on or off' },
+    enumerator: { type: String, alias: ['number'], doc: 'Set the table number explicitly' },
     class: { type: String },
     'header-rows': { type: Number },
     'stub-columns': { type: Number },
@@ -156,6 +184,7 @@ const flatTableDirective = {
           if (y < headerRows || x < stubColumns) node.header = true;
           if (cell.rspan) node.rowspan = cell.rspan + 1;
           if (cell.cspan) node.colspan = cell.cspan + 1;
+          if (cell.cspan && cell.cspan + 1 === maxCols) node.align = 'center';
           if (colWidths) {
             const w = colWidths.slice(x, x + cell.cspan + 1).reduce((a, b) => a + b, 0);
             node.style = { width: `${Math.round(w * 100) / 100}%` };
@@ -175,7 +204,9 @@ const flatTableDirective = {
 
     // With no title, label or class, return the bare table: a figure container
     // adds its own top/bottom margin, which shows up as extra blank space.
-    const bare = !data.arg && !opts.label && !opts.class;
+    // Asking for a number needs the container, because MyST only numbers containers.
+    const numbered = opts.enumerated === true || !!opts.enumerator;
+    const bare = !data.arg && !opts.label && !opts.class && !numbered;
     const children = [];
     if (data.arg) children.push({ type: 'caption', children: [{ type: 'paragraph', children: data.arg }] });
     children.push(table);
@@ -185,16 +216,23 @@ const flatTableDirective = {
       container.identifier = opts.label.trim().toLowerCase().replace(/\s+/g, '-');
     }
     if (opts.class) container.class = opts.class;
+    if (typeof opts.enumerated === 'boolean') container.enumerated = opts.enumerated;
+    if (opts.enumerator) container.enumerator = opts.enumerator;
     const out = bare ? table : container;
-    if (!colWidths) return [out];
-    // MyST's Typst export writes tables as tablex(columns: n, ..columnStyle, ...),
-    // so set columnStyle to the column widths for this table and reset it after.
-    const typstCols = colWidths.map((w) => `${Math.round(w * 100) / 100}%`).join(', ');
-    return [
-      { type: 'raw', typst: `#let columnStyle = (columns: (${typstCols},))\n` },
-      out,
-      { type: 'raw', typst: '#let columnStyle = (:)\n' },
-    ];
+    let nodes = [out];
+    if (colWidths) {
+      // MyST's Typst export writes tables as tablex(columns: n, ..columnStyle, ...),
+      // so set columnStyle to the column widths for this table and reset it after.
+      const typstCols = colWidths.map((w) => `${Math.round(w * 100) / 100}%`).join(', ');
+      nodes = [
+        { type: 'raw', typst: `#let columnStyle = (columns: (${typstCols},))\n` },
+        out,
+        { type: 'raw', typst: '#let columnStyle = (:)\n' },
+      ];
+    }
+    const typst = bare ? null : typstNumbering(opts);
+    if (!typst) return nodes;
+    return [{ type: 'raw', typst: typst.before }, ...nodes, { type: 'raw', typst: typst.after }];
   },
 };
 
