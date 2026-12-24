@@ -9,8 +9,8 @@ project:
     ancestry: https://ancestry.krueckeberg.org/
     immanuel: https://imm.krueckeberg.org/
   plugins:
-    - flat-table.mjs
-    - link-images.mjs
+    - jb2-extensions/flat-table.mjs
+    - jb2-extensions/link-images.mjs
   exclude:
     - todo.md
   exports:
