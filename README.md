@@ -1,22 +1,10 @@
 # Further Genealogy Research Notes (Jupyter Book 2)
 
-Jupyter Book 2 (MyST) version of the
-[sphinx-research](https://github.com/kurt-krueckeberg/sphinx-research) Jupyter Book 1 project:
-further genealogy research notes.
+## Cloning This Repo
 
-All configuration, including the table of contents and the PDF export, is in `myst.yml`.
+You ust clone the repo this way:
 
-## Plugins
-
-`myst.yml` loads two plugins from the repository root. They are the same files
-as in [jb2-nla](https://github.com/kurt-krueckeberg/jb2-nla).
-
-```yaml
-project:
-  plugins:
-    - flat-table.mjs
-    - link-images.mjs
-```
+`git clone --recurse-submodules https://github.com/kurt-krueckeberg/jb2-research`
 
 ### flat-table
 
